@@ -1,0 +1,5 @@
+NHIỆM VỤ: M5 — QC kết quả kiểm định thành phẩm trên CÙNG GIAO DIỆN CHI TIẾT phiếu yêu cầu nhập thành phẩm.
+Đọc UC QC trang 108–111, và UC Quản đốc trang 125–127. Giữ page riêng `kiem_dinh_thanh_pham` cho QC tìm danh sách, nhưng khi mở phiếu dùng cùng view `View/yeuCau/chiTietYeuCauNhapThanhPham.php` với Quản đốc.
+Phân quyền: nguồn maPYCN/maLo/maCTKHSX/maDH/slYC readonly đối với QC; chỉ QC/ADMIN nhập slDat, slLoi, mã và mô tả lỗi, ghi chú. Chỉ phiếu CHO_KIEM_DINH; slDat+slLoi=slYC, số nguyên không âm, nếu lỗi phải có mã/mô tả; xác nhận 2 bước; tạo HangLoi khi cần chống trùng, ghi người/ngày QC; chuyển CHO_DIEU_PHOI chỉ sau lưu thành công, TonKho không đổi.
+Nhánh Lưu nháp có trong UC nhưng schema chưa hỗ trợ rõ: trước khi code nêu cách lưu và xin chốt khi cần thêm cột/bảng, KHÔNG thêm enum NHAP vào PhieuYCNhapKho.
+Test phiếu toàn đạt, toàn lỗi, lẫn, trùng submit, sai tổng, phiếu đã xử lý, lỗi DB; dừng tại M5.

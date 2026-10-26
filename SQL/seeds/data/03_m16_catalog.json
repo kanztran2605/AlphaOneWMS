@@ -1,0 +1,73 @@
+{
+  "format": "alphaone-m16-catalog-v1",
+  "source": {
+    "file": "docs/reference/Kho - Xưởng.docx",
+    "sha256": "5e7613c7b99af00b6b5981dbf417f4203634264bd53b7ecb207db6bfe9330869",
+    "note": "Tên file trên NTFS có thể dùng Unicode tổ hợp; đối chiếu bằng SHA-256. Giá trị DEV là lựa chọn trong khoảng tài liệu, không phải số liệu cố định của nhà máy."
+  },
+  "warehouses": [
+    {"maKho":"NL01","tenKho":"Kho vỏ nhựa","loaiKho":"NGUYEN_LIEU","dienTichRange":"50–70 m²","dienTichDev":60,"sucChuaRange":"30.000–40.000 vỏ","sucChuaDev":35000,"sucChuaUnit":"vỏ","dacDiem":"Nhẹ, cồng kềnh; tránh nắng, đặc biệt vỏ trong suốt; kệ nhiều tầng"},
+    {"maKho":"NL02","tenKho":"Kho vỏ kim loại","loaiKho":"NGUYEN_LIEU","dienTichRange":"50–70 m²","dienTichDev":60,"sucChuaRange":"20.000–30.000 vỏ","sucChuaDev":25000,"sucChuaUnit":"vỏ","dacDiem":"Nặng; cần chống ẩm/oxy hóa; kệ chịu lực"},
+    {"maKho":"NL03","tenKho":"Kho đầu bút","loaiKho":"NGUYEN_LIEU","dienTichRange":"50–60 m²","dienTichDev":55,"sucChuaRange":"40.000–60.000 cái","sucChuaDev":50000,"sucChuaUnit":"cái","dacDiem":"Kích thước nhỏ; chia ô/bin theo từng loại"},
+    {"maKho":"NL04","tenKho":"Kho linh kiện cơ chế","loaiKho":"NGUYEN_LIEU","dienTichRange":"50–60 m²","dienTichDev":55,"sucChuaRange":"30.000–40.000 bộ","sucChuaDev":35000,"sucChuaUnit":"bộ","dacDiem":"Nhiều loại cơ cấu; chia khu vực theo cơ chế"},
+    {"maKho":"NL05","tenKho":"Kho ruột mực","loaiKho":"NGUYEN_LIEU","dienTichRange":"60–80 m²","dienTichDev":70,"sucChuaRange":"50.000–70.000 chai/lọ chứa mực","sucChuaDev":60000,"sucChuaUnit":"chai/lọ chứa mực","dacDiem":"Dạng lỏng; phân khu theo loại mực và màu; tránh nhiệt, ánh sáng và nhiễm bẩn; đậy kín","sourceGroupName":"Mực bút"},
+    {"maKho":"TP01","tenKho":"Kho bút nhựa bấm","loaiKho":"THANH_PHAM","dienTichRange":"50–70 m²","dienTichDev":60,"sucChuaRange":"15.000–20.000 bút","sucChuaDev":17500,"sucChuaUnit":"bút","dacDiem":"Nhẹ, dễ xếp; kệ nhiều tầng; phân khu theo kiểu vỏ"},
+    {"maKho":"TP02","tenKho":"Kho bút nhựa đặc biệt","loaiKho":"THANH_PHAM","dienTichRange":"50–60 m²","dienTichDev":55,"sucChuaRange":"8.000–12.000 bút","sucChuaDev":10000,"sucChuaUnit":"bút","dacDiem":"Nhẹ; cần tránh nắng, nhiệt độ cao; ưu tiên kệ nhiều tầng"},
+    {"maKho":"TP03","tenKho":"Kho bút kim loại tiêu chuẩn","loaiKho":"THANH_PHAM","dienTichRange":"60–80 m²","dienTichDev":70,"sucChuaRange":"12.000–15.000 bút","sucChuaDev":13500,"sucChuaUnit":"bút","dacDiem":"Nặng; cần kệ chịu lực; tránh ẩm để hạn chế oxy hóa"},
+    {"maKho":"TP04","tenKho":"Kho bút kim loại đặc biệt","loaiKho":"THANH_PHAM","dienTichRange":"60–80 m²","dienTichDev":70,"sucChuaRange":"8.000–12.000 bút","sucChuaDev":10000,"sucChuaUnit":"bút","dacDiem":"Nặng; cần chống ẩm, trầy xước; kệ chịu lực"},
+    {"maKho":"TP05","tenKho":"Kho bút kim loại Bolt Action","loaiKho":"THANH_PHAM","dienTichRange":"80–120 m²","dienTichDev":100,"sucChuaRange":"8.000–12.000 bút","sucChuaDev":10000,"sucChuaUnit":"bút","dacDiem":"Nặng; cần kệ chịu lực; kiểm soát ngoại quan và tránh trầy xước"},
+    {"maKho":"KXL01","tenKho":"Kho xử lý hàng lỗi","loaiKho":"HANG_LOI","dienTichRange":"50–70 m²","dienTichDev":60,"sucChuaRange":"3.000–5.000 đơn vị hàng","sucChuaDev":4000,"sucChuaUnit":"đơn vị hàng","dacDiem":"Tách biệt với hàng đạt; tiếp nhận nguyên liệu và thành phẩm không đạt; phân khu theo trạng thái xử lý"}
+  ],
+  "defectZonesPlanOnly": [
+    {"zone":"A","name":"Hàng lỗi chờ xử lý","rule":"Nguyên liệu và thành phẩm không đạt kiểm định, chưa xác định phương án xử lý"},
+    {"zone":"B","name":"Hàng cần sửa chữa","rule":"Chỉ thành phẩm lỗi có khả năng sửa chữa/tái gia công"},
+    {"zone":"C","name":"Hàng đã sửa, chờ QC kiểm tra lại","rule":"Thành phẩm đã sửa/tái gia công và nguyên liệu đã xử lý, chờ QC xác nhận lại"},
+    {"zone":"D","name":"Hàng không thể sửa, chờ xử lý","rule":"Nguyên liệu chờ trả/loại bỏ và thành phẩm chờ loại bỏ/xử lý theo quy định"}
+  ],
+  "workshops": [
+    {"maX":"XG01","tenX":"Xưởng lắp ráp bút nhựa bấm","dienTichRange":"100–150 m²","dienTichDev":125,"congSuatRange":"1.000–1.500 bút/ngày","congSuatDev":1250,"dacDiem":"Sản xuất bút nhựa sử dụng cơ chế bấm lò xo; sản lượng lớn"},
+    {"maX":"XG02","tenX":"Xưởng lắp ráp bút nhựa đặc biệt","dienTichRange":"80–120 m²","dienTichDev":100,"congSuatRange":"700–1.000 bút/ngày","congSuatDev":850,"dacDiem":"Sản xuất bút nhựa có kiểu dáng, loại mực và cơ chế đặc biệt"},
+    {"maX":"XG03","tenX":"Xưởng lắp ráp bút kim loại tiêu chuẩn","dienTichRange":"120–180 m²","dienTichDev":150,"congSuatRange":"800–1.200 bút/ngày","congSuatDev":1000,"dacDiem":"Sản xuất bút kim loại tiêu chuẩn; yêu cầu khu vực và dụng cụ phù hợp với linh kiện kim loại"},
+    {"maX":"XG04","tenX":"Xưởng lắp ráp bút kim loại đặc biệt","dienTichRange":"80–120 m²","dienTichDev":100,"congSuatRange":"400–700 bút/ngày","congSuatDev":550,"dacDiem":"Sản xuất bút kim loại có kiểu dáng/cấu hình đặc biệt; kiểm soát ngoại quan và tránh trầy xước"},
+    {"maX":"XG05","tenX":"Xưởng lắp ráp bút kim loại Bolt Action","dienTichRange":"80–120 m²","dienTichDev":100,"congSuatRange":"400–700 bút/ngày","congSuatDev":550,"dacDiem":"Sản xuất bút kim loại dùng cơ chế Bolt Action; kiểm tra chuyển động và độ hoàn thiện"}
+  ],
+  "products": [
+    {"maSP":"SP01","kieuVo":"Thân tròn trơn nhựa","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Dầu","coChe":"Bấm lò xo"},
+    {"maSP":"SP02","kieuVo":"Thân tròn trơn kim loại","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Dầu","coChe":"Xoay"},
+    {"maSP":"SP03","kieuVo":"Thân có gờ cao su nhựa","loaiDau":"Đầu bi kim","loaiMuc":"Dầu","coChe":"Bấm lò xo"},
+    {"maSP":"SP04","kieuVo":"Thân trong suốt nhựa","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Gel","coChe":"Trượt"},
+    {"maSP":"SP05","kieuVo":"Thân tròn trơn kim loại","loaiDau":"Đầu roller","loaiMuc":"Nước","coChe":"Nắp đậy"},
+    {"maSP":"SP06","kieuVo":"Thân có gờ cao su kim loại","loaiDau":"Đầu roller","loaiMuc":"Nước","coChe":"Nắp đậy"},
+    {"maSP":"SP07","kieuVo":"Thân lục giác nhựa","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Dầu","coChe":"Bấm lò xo"},
+    {"maSP":"SP08","kieuVo":"Thân gân dọc nhựa","loaiDau":"Đầu bi kim","loaiMuc":"Dầu","coChe":"Trượt"},
+    {"maSP":"SP09","kieuVo":"Thân lục giác kim loại","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Gel","coChe":"Xoay"},
+    {"maSP":"SP10","kieuVo":"Thân côn/thon kim loại","loaiDau":"Đầu bi kim","loaiMuc":"Dầu","coChe":"Bolt Action"},
+    {"maSP":"SP11","kieuVo":"Thân nhiều đoạn/2 tầng kim loại","loaiDau":"Đầu bi tiêu chuẩn","loaiMuc":"Dầu","coChe":"Bolt Action"},
+    {"maSP":"SP12","kieuVo":"Thân gân dọc/vân sọc kim loại","loaiDau":"Đầu roller","loaiMuc":"Nước","coChe":"Xoay"},
+    {"maSP":"SP13","kieuVo":"Thân lục giác nhựa trong suốt","loaiDau":"Đầu bi kim","loaiMuc":"Gel","coChe":"Nắp đậy"},
+    {"maSP":"SP14","kieuVo":"Thân côn/thon kim loại","loaiDau":"Đầu roller","loaiMuc":"Nước","coChe":"Nắp đậy"},
+    {"maSP":"SP15","kieuVo":"Thân tròn trơn kim loại","loaiDau":"Đầu bi kim","loaiMuc":"Dầu","coChe":"Bolt Action"}
+  ],
+  "commonProductProperties": {"loaiRuot":"Ruột rời thay được","mau":"Tím/Xanh/Đen/Đỏ"},
+  "materialsByWarehouse": {
+    "NL01": {"NL001":"Vỏ thân tròn trơn nhựa","NL002":"Vỏ thân có gờ cao su nhựa","NL003":"Vỏ thân trong suốt nhựa","NL004":"Vỏ thân lục giác nhựa","NL005":"Vỏ thân gân dọc nhựa","NL006":"Vỏ thân lục giác nhựa trong suốt"},
+    "NL02": {"NL007":"Vỏ thân tròn trơn kim loại","NL008":"Vỏ thân có gờ cao su kim loại","NL009":"Vỏ thân lục giác kim loại","NL010":"Vỏ thân côn/thon kim loại","NL011":"Vỏ thân nhiều đoạn/2 tầng kim loại","NL012":"Vỏ thân gân dọc/vân sọc kim loại"},
+    "NL03": {"NL013":"Đầu bi tiêu chuẩn","NL014":"Đầu bi kim","NL015":"Đầu roller"},
+    "NL04": {"NL016":"Cơ chế bấm lò xo","NL017":"Cơ chế xoay","NL018":"Cơ chế trượt","NL019":"Cơ chế nắp đậy","NL020":"Cơ chế Bolt Action"},
+    "NL05": {"NL021":"Mực dầu – Tím","NL022":"Mực dầu – Xanh","NL023":"Mực dầu – Đen","NL024":"Mực dầu – Đỏ","NL025":"Mực gel – Tím","NL026":"Mực gel – Xanh","NL027":"Mực gel – Đen","NL028":"Mực gel – Đỏ","NL029":"Mực nước – Tím","NL030":"Mực nước – Xanh","NL031":"Mực nước – Đen","NL032":"Mực nước – Đỏ"}
+  },
+  "productsByFinishedWarehouse": {
+    "TP01":["SP01","SP03","SP07"],
+    "TP02":["SP04","SP08","SP13"],
+    "TP03":["SP02","SP05","SP06"],
+    "TP04":["SP09","SP12","SP14"],
+    "TP05":["SP10","SP11","SP15"]
+  },
+  "productsByWorkshop": {
+    "XG01":["SP01","SP03","SP07"],
+    "XG02":["SP04","SP08","SP13"],
+    "XG03":["SP02","SP05","SP06"],
+    "XG04":["SP09","SP12","SP14"],
+    "XG05":["SP10","SP11","SP15"]
+  }
+}

@@ -1,0 +1,12 @@
+NHIỆM VỤ: M1.5 — SAU KHI ĐÃ CODE NỀN, KIỂM TRA VÀ TẠO SQL BỔ SUNG AN TOÀN.
+
+Đọc AGENTS.md và `docs/KIEM_TRA_TRUOC_SQL_BO_SUNG.md`; đọc `SQL/alphaone.sql` và schema thật từ MySQL/MariaDB. KHÔNG đổi cấu trúc trước khi có xác nhận.
+
+1. Báo cáo 41 bảng đã import đủ chưa và maVT 6 vai trò: GD,NVDPK,NVQLK,QC,QUAN_DOC,ADMIN.
+2. Chỉ ra chính xác PK ghép chứa cột nullable, FK liên quan, và đề xuất script migration riêng để khắc phục, không sửa thẳng database; phải bảo toàn dữ liệu.
+3. Tạo script SQL seed idempotent (chạy lại không nhân đôi) và/hoặc script PHP CLI nhỏ dùng `password_hash()` để sinh mật khẩu và tạo 1 tài khoản thử nghiệm mỗi vai trò, mỗi tài khoản có trạng thái HOAT_DONG. Không dùng MD5, không hardcode password trong Git/SQL chia sẻ. Admin có quyền tạo/khóa tài khoản.
+4. Tạo dữ liệu phân công NVDPK/NVQLK theo kho và QUAN_DOC theo xưởng ở môi trường DEV; không gán tràn lan mọi kho cho người thường.
+5. Đề xuất fixture cho dữ liệu KHSX/đơn hàng/nguyên liệu/định mức/kho để chuẩn bị M2, chưa chèn nếu chưa được duyệt.
+6. Đặt script ở SQL/seeds/ và SQL/patches/, KHÔNG sửa `SQL/alphaone.sql` gốc; cho biết thứ tự chạy, rollback/backups và lệnh kiểm thử tài khoản trên XAMPP.
+
+Nếu hệ DB hiện có dữ liệu thật, không DROP, không DELETE, không ghi đè. Hãy dừng sau khi đưa ra thay đổi đề xuất nếu thay đổi PK/FK và chờ tôi xác nhận trước khi chạy.

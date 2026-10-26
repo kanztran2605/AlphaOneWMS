@@ -1,0 +1,16 @@
+NHIỆM VỤ: M1 — CODE NỀN ALPHA ONE TRƯỚC, CHƯA VIẾT SQL BỔ SUNG.
+
+Đọc AGENTS.md, docs/NAVIGATION_RBAC.csv, docs/MAU_GIAO_DIEN_VA_MAU_SAC.md và `PreviewMVC.zip` trong docs/reference trước. Kiểm tra code sẵn trong repository; giữ đúng mẫu PHP MVC nhập môn.
+
+Hãy thực hiện trong dự án hiện tại:
+1) `Model/mKetnoi.php`: `clsKetnoi`, `moketnoi()`, `dongketnoi()` bằng mysqli và utf8mb4; cấu hình đúng database `alphaone`, không nhúng mật khẩu DB vào các View.
+2) `index.php`: route đơn giản `?page=...&action=...`, whitelist page, Session, điều hướng mặc định. Giữ Controller/c*.php, Model/m*.php, View/ hiện có.
+3) Đăng nhập/đăng xuất thật với TaiKhoan/VaiTro có sẵn, `password_verify`, kiểm tra tài khoản/role đang hoạt động; đổi session ID khi login.
+4) Render Navigation động từ đúng 22 UC + 6 quyền, ADMIN full. Người khác không thể gõ URL vượt quyền; phân công kho/xưởng phải kiểm tra phía server khi vào các nghiệp vụ đó.
+5) Tạo header/menu/footer, CSS đơn giản theo xanh navy/xanh dương/cam; gắn logo/favicon/ảnh welcome **đã có trong project**. Nếu chưa thấy file hình, dùng đường dẫn có thể cấu hình và báo thiếu, KHÔNG tự tạo ảnh.
+6) GD/ADMIN vào `bao_cao_nxt`: hiện khung bộ lọc/bảng/Bar Chart chờ dữ liệu, tuyệt đối không dựng KPI hoặc dữ liệu giả. NVDPK/NVQLK/QC/QUAN_DOC vào trang Welcome, có chữ chào ở HTML/PHP, ảnh trong suốt.
+7) Form quản lý tài khoản Admin gồm danh sách, thêm, sửa, khóa/mở khóa, gán 1 trong 6 vai trò và liên kết phân công kho/xưởng; chỉ tạo UI và code theo cấu trúc hiện có, chức năng nào chưa thể kiểm thử vì chưa seed thì báo rõ.
+
+YÊU CẦU: code đơn giản như PreviewMVC, comment tiếng Việt, không framework, không ORM; tránh SQL injection/XSS, Session và CSRF tối thiểu. KHÔNG ALTER/CREATE/INSERT/DELETE bất cứ dữ liệu bảng nào, không sửa file SQL gốc, không tự seed tài khoản. Nếu DB chưa có tài khoản, nêu rõ bước M1.5 cần làm tiếp.
+
+KẾT QUẢ: Liệt kê file thay đổi, PHP syntax check, các URL XAMPP để kiểm, màn hình 6 vai trò dự kiến, phần PASS/FAIL/chưa kiểm. Chỉ hoàn thành M1 rồi dừng.

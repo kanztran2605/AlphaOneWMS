@@ -1,0 +1,21 @@
+﻿"Mã TK","Tên đăng nhập","Tên hiển thị","Vai trò",Kho,Xưởng
+ADMIN,admin,Admin,"Quản trị hệ thống",,
+GD,giamdoc,"Giám Đốc","Giám đốc",,
+NVDPK,dieuphoi,"Nhân Viên Điều Phối Kho","Nhân viên điều phối kho",,
+QC,qc,"Nhân Viên Kiểm Định Chất Lượng","Nhân viên kiểm định chất lượng",,
+NVQLKNL01,quanlykhonl1,"Nhân Viên Quản Lý Kho NL01","Nhân viên quản lý kho",NL01,
+NVQLKNL02,quanlykhonl2,"Nhân Viên Quản Lý Kho NL02","Nhân viên quản lý kho",NL02,
+NVQLKNL03,quanlykhonl3,"Nhân Viên Quản Lý Kho NL03","Nhân viên quản lý kho",NL03,
+NVQLKNL04,quanlykhonl4,"Nhân Viên Quản Lý Kho NL04","Nhân viên quản lý kho",NL04,
+NVQLKNL05,quanlykhonl5,"Nhân Viên Quản Lý Kho NL05","Nhân viên quản lý kho",NL05,
+NVQLKXL01,quanlykholoi,"Nhân Viên Quản Lý Kho XL01","Nhân viên quản lý kho",KXL01,
+NVQLKTP01,quanlykhotp1,"Nhân Viên Quản Lý Kho TP01","Nhân viên quản lý kho",TP01,
+NVQLKTP02,quanlykhotp2,"Nhân Viên Quản Lý Kho TP02","Nhân viên quản lý kho",TP02,
+NVQLKTP03,quanlykhotp3,"Nhân Viên Quản Lý Kho TP03","Nhân viên quản lý kho",TP03,
+NVQLKTP04,quanlykhotp4,"Nhân Viên Quản Lý Kho TP04","Nhân viên quản lý kho",TP04,
+NVQLKTP05,quanlykhotp5,"Nhân Viên Quản Lý Kho TP05","Nhân viên quản lý kho",TP05,
+QDXG01,quandocxg1,"Quản Đốc Xưởng XG01","Quản đốc xưởng sản xuất",,XG01
+QDXG02,quandocxg2,"Quản Đốc Xưởng XG02","Quản đốc xưởng sản xuất",,XG02
+QDXG03,quandocxg3,"Quản Đốc Xưởng XG03","Quản đốc xưởng sản xuất",,XG03
+QDXG04,quandocxg4,"Quản Đốc Xưởng XG04","Quản đốc xưởng sản xuất",,XG04
+QDXG05,quandocxg5,"Quản Đốc Xưởng XG05","Quản đốc xưởng sản xuất",,XG05

@@ -1,0 +1,34 @@
+/vendor/*
+!/vendor/.htaccess
+
+# Bản website DEMO sinh tự động, không commit bản sao source/vendor.
+/demo/site/
+
+# Cấu hình và dữ liệu riêng của máy.
+.env
+.env.*
+!.env.example
+*.local.php
+*.private.cnf
+**/*credentials*.json
+**/credentials*.csv
+**/credentials*.txt
+
+# File phát sinh khi chạy website hoặc bảo trì.
+*.log
+*.bak
+*.tmp
+/backups/
+/backup/
+/snapshots/
+/sessions/
+/tmp/
+/temp/
+/uploads/
+/exports/
+
+# Thiết lập cá nhân của trình soạn thảo.
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

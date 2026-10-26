@@ -1,0 +1,11 @@
+NHIỆM VỤ: M2 — Duyệt kế hoạch sản xuất (Giám đốc), ƯU TIÊN CHẤT LƯỢNG CAO NHẤT.
+
+Trước khi code phải đọc toàn bộ UC `DUYỆT KẾ HOẠCH SẢN XUẤT` tại `docs/reference/7_ClassModel_AlphaOne(1).docx` trang 20–26 và docs/DOI_CHIEU_UC_UU_TIEN.md; xem CSDL bảng KeHoachSX/ChiTietKHSX/DonHang/ChiTietDH/Xuong/XuongSanPham/DinhMucNL/NguyenLieu/DonBoSungNL/ChiTietBoSungNL/TonKho/PhanBoXuatKho.
+
+Giữ MVC đơn giản: Controller/cKeHoachSX.php, Model/mKeHoachSX.php, View/keHoach/duyetKeHoachSX.php, View/keHoach/frmNhapKHSXExcel.php.
+
+BẮT BUỘC: đủ danh sách và chi tiết KHSX, hiển thị nguyên liệu cần/tồn khả dụng/thiếu; import Excel có validate toàn file/quan hệ và rollback; duyệt kiểm tra lại tồn trước khi ghi; đủ NL=>SAN_SANG_SX, thiếu=>CHO_BO_SUNG_NL + DonBoSungNL + ChiTietBoSungNL; từ chối=>TU_CHOI + lyDoTC; không bao giờ làm thay đổi TonKho khi duyệt; không cho duyệt lại từ phiên đã đổi; lỗi phải rollback toàn bộ. Phân quyền GD/ADMIN.
+
+Nếu import `.xlsx` cần thư viện đọc file, nêu rõ giải pháp (ví dụ PhpSpreadsheet) và lý do; KHÔNG âm thầm đổi thành CSV hoặc tự lắp framework. Nếu DB không có cột ghi người duyệt hoặc trạng thái khác UC, báo chính xác, không tự thêm cột/ENUM.
+
+Hoàn thành Basic/Alternative/Exception, liệt kê nhánh nào đã làm và chưa làm. Cần fixture test đủ NL/thiếu NL/từ chối/file sai/trùng/trạng thái đổi, lệnh php -l, URL và kết quả. Chỉ làm M2.
