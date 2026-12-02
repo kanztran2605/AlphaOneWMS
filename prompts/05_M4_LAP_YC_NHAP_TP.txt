@@ -1,4 +1,0 @@
-NHIỆM VỤ: M4 — Quản đốc lập phiếu yêu cầu nhập thành phẩm.
-Đọc UC trang 125–127. Code Controller/cPhieuYeuCau.php, Model/mPhieuYeuCau.php và View/yeuCau/lapYeuCauNhapThanhPham.php, cộng 1 trang chi tiết phiếu dùng chung cho QC (chưa mở chức năng QC đến M5).
-Lọc KHSX và ChiTietKHSX theo PhanCongXuong; chọn lô đúng thành phẩm + KHSX, slYC dương và <= số lượng còn được yêu cầu, tính từ các phiếu còn hiệu lực; tạo phiếu NHAP_THANH_PHAM trạng thái CHO_KIEM_DINH, các dòng ChiTietYCNhap. Không tăng TonKho. Quản đốc không được sửa trường kết quả QC.
-Đối chiếu PK/FK SQL đã xử lý ở M1.5; nếu chưa sửa thì không thử ghi dữ liệu giả hoặc bỏ qua lỗi. Test các trường hợp thiếu lô, sai xưởng, vượt số lượng và lưu lỗi. Dừng tại M4.

@@ -26,6 +26,8 @@
 /temp/
 /uploads/
 /exports/
+/tests/warehouse_stage/
+/tests/warehouse_http_site/
 
 # Thiết lập cá nhân của trình soạn thảo.
 /.idea/

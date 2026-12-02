@@ -2,7 +2,9 @@
 // Tên hiển thị theo danh sách đã chốt; không chứa mật khẩu, không thay schema.
 defined('ALPHAONE') || exit;
 $names = [
-    'ADMIN' => 'Admin', 'GD' => 'Giám Đốc', 'NVDPK' => 'Nhân Viên Điều Phối Kho',
+    'ADMIN' => 'Admin',
+    'GD' => 'Giám Đốc',
+    'NVDPK' => 'Nhân Viên Điều Phối Kho',
     'QC' => 'Nhân Viên Kiểm Định Chất Lượng',
     'NVQLKXL01' => 'Nhân Viên Quản Lý Kho XL01',
 ];

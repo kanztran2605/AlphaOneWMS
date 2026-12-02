@@ -1,0 +1,21 @@
+{
+  "approved": true,
+  "scope": "INTERNAL_REVIEW",
+  "version": "ALPHAONE_QC_20261029",
+  "activeFrom": "2026-10-29",
+  "activeTo": "2027-10-29",
+  "note": "Bộ kiểm tra nội bộ xây dựng theo yêu cầu người dùng. Tham khảo phạm vi ISO 12757-1 (bút bi thông dụng), ISO 27668-1 (bút gel) và kiểm tra chất lượng dụng cụ viết. Không phải chứng nhận phù hợp ISO; chưa có ngưỡng thử nghiệm định lượng của nhà máy.",
+  "sources": [
+    "https://www.iso.org/standard/73283.html",
+    "https://www.iso.org/standard/73281.html",
+    "https://corporate.bic.com/en-us/group/our-creations"
+  ],
+  "criteria": [
+    {"ma":"DUNG_CAU_HINH","ten":"Đúng cấu hình sản phẩm / màu mực","cachKiem":"Đối chiếu mã sản phẩm, loại vỏ, đầu bi, loại ruột, màu mực với đơn/KHSX và mẫu được giao. Không lấy tên bút DEV làm quy cách kỹ thuật."},
+    {"ma":"NGOAI_QUAN","ten":"Ngoại quan và bề mặt an toàn","cachKiem":"Kiểm tra vỏ, kẹp và đầu bút: không nứt, vỡ, cạnh sắc, ba via rõ rệt; phần kim loại không gỉ hoặc bong lớp phủ nhìn thấy."},
+    {"ma":"LAP_GHEP","ten":"Lắp ghép chắc chắn","cachKiem":"Các phần vỏ, kẹp, đầu và ruột được lắp đúng; không tuột/rời khi cầm, viết và thao tác bình thường."},
+    {"ma":"NET_MUC","ten":"Khả năng viết và nét mực","cachKiem":"Viết thử nét thẳng và vòng trên giấy phù hợp loại mực; nét có màu đúng, liên tục trong mẫu thử, không đứt đoạn hoặc đóng cục rõ rệt. Không tự coi đây là phép đo chiều dài viết theo ISO."},
+    {"ma":"RO_MUC","ten":"Không rò mực khi kiểm tra thông thường","cachKiem":"Quan sát đầu bi, ruột và các mối lắp trong thao tác bình thường; không có mực rỉ ra thân, dính tay hoặc chảy thành giọt."},
+    {"ma":"CO_CHE","ten":"Cơ chế vận hành đúng loại sản phẩm","cachKiem":"Bút bấm: đưa/thu đầu và giữ vị trí; bút xoay: xoay trơn và cố định đầu; Bolt Action: trượt/gài/nhả đúng; ruột thay được phải lắp lại đúng. Chỉ đánh giá cơ chế thuộc cấu hình sản phẩm."}
+  ]
+}

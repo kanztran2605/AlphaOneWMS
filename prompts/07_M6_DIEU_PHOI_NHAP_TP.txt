@@ -1,4 +1,0 @@
-NHIỆM VỤ: M6 — NVĐPK điều phối yêu cầu nhập kho loại THÀNH PHẨM.
-Đọc đầy đủ UC ở trang 39–44. Code trong Controller/cDieuPhoi.php, Model/mDieuPhoi.php, View/dieuPhoi/dieuPhoiYCNhapKho.php có lựa chọn Nhập thành phẩm; không làm các nhánh nguyên liệu/hàng lỗi ngoài phạm vi mốc.
-Chỉ phiếu CHO_DIEU_PHOI và các dòng đã QC xong; chỉ phân bổ slDat của từng mã lô vào Kho.loaiKho=THANH_PHAM đủ sức chứa/vị trí/cho phép mặt hàng và có NVQLK phụ trách. Tổng phân bổ từng dòng bằng đúng slDat. Gom theo kho thành maNhomDP, lưu PhanBoNhapKho và trạng thái DA_DIEU_PHOI trong transaction; slDaNhap khởi đầu 0, KHÔNG đổi TonKho. Toàn lỗi => KHONG_CO_HANG_DAT, không phân bổ TP, truy vết HangLoi không nhân bản.
-Chặn trùng submit, kiểm lại sức chứa/trạng thái khi POST; test đa kho, thiếu sức chứa, lô sai, toàn lỗi, rollback; dừng tại M6.

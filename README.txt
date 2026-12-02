@@ -1,85 +1,86 @@
-ALPHA ONE WMS — PHP MVC THEO PREVIEWMVC
-Cập nhật: 26/10/2026
+ALPHA ONE WMS — MÃ NGUỒN CHÍNH
+Cập nhật: 15/11/2026
 
-PHIÊN BẢN HIỆN TẠI
-- Đã áp dụng code refactor từ AlphaOneWMS_Simple lên bản chính, PASS staging
-  và kiểm tra sau triển khai. Xem docs/CHUAN_HOA_PREVIEWMVC_CHINH.md.
-- Có code M2–M7: duyệt/import KHSX, thêm lô, yêu cầu nhập, QC nháp/hoàn tất,
-  điều phối và nhập thành phẩm từng phần. Nghiệp vụ đã PASS trên DEV/Simple.
-- Database alphaone CHƯA MỞ GHI M2–M7; chỉ xem dữ liệu và giao diện.
-- Model/mChinhSachGhiNghiepVu.php khóa alphaone kể cả bật nhầm cờ cấu hình.
-- Schema chính giữ 41 bảng, 92 FK, 63 CHECK. Không chép fixture DEMO sang chính.
-- Website: http://localhost/AlphaOneWMS/index.php
-- Session ngoài webroot: C:/xampp/alphaone-sessions/main; cookie /AlphaOneWMS/.
-- Có 20 tài khoản thuộc 6 vai trò, xem docs/TAI_KHOAN_BAN_CHINH.csv.
-- Quản lý tài khoản vẫn giữ hàng rào chưa bật ghi M1; báo cáo tổng hợp N-X-T
-  và các UC placeholder không được triển khai thêm trong đợt refactor.
+1. TRẠNG THÁI HIỆN TẠI
 
-KHI CLONE CODE
-- Chạy composer install để cài đúng phụ thuộc composer.lock; không commit
-  vendor đầy đủ, chỉ giữ vendor/.htaccess.
-- Bật các extension PHP cần thiết, gồm mysqli, mbstring, bcmath, zip và gd.
-- Tạo thư mục Session ngoài webroot và cấp quyền ghi cho Apache.
-- config.php dùng biến môi trường cho thông tin kết nối, không chứa mật khẩu
-  đăng nhập ứng dụng. Không đưa credentials, backup, snapshot, Session vào Git.
-- demo/site là bản sao sinh cục bộ, không commit lên repository.
-- Không chạy hàng loạt patch/seed/test ghi. Các script theo mốc có thể dùng
-  đường dẫn/DB/API cục bộ trước refactor; đọc báo cáo tương ứng trước khi chạy.
+- Thư mục vận hành và phát triển: C:\xampp\htdocs\AlphaOneWMS
+- URL: http://localhost/AlphaOneWMS/index.php
+- Database: alphaone trên MySQL/MariaDB XAMPP cổng 3306
+- Cấu trúc CSDL hiện hành: 41 bảng, 7 view
+- Navigation hiện hành: 23 chức năng theo config/NAVIGATION_RBAC.csv
+- Schema hiện hành đã được nghiệm thu; không chạy lại các migration cũ
+- Mã nguồn: PHP MVC thuần đã chuyển đổi theo phong cách PreviewMVC
+- Session: C:\xampp\tmp
+- Cookie: ALPHAONEWMSSESSID, phạm vi /AlphaOneWMS/
 
-GHI CHÚ LỊCH SỬ M1/M2 (KHÔNG PHẢI TRẠNG THÁI HIỆN TẠI)
-Nội dung dưới đây được giữ để đối chiếu các mốc trước ngày chuẩn hóa.
+AlphaOneWMS là mã nguồn chính duy nhất được tiếp tục phát triển. AlphaOneWMS_MVC chỉ còn là bản tham khảo, không phải nơi bắt buộc đồng bộ thay đổi.
 
-M2: đã chạy patch maTKXL, seed fixture DEV và kiểm tra từ chối lưu thật.
-62 kiểm tra XAMPP đạt; tải mẫu/upload .xlsx đã hoạt động.
-Còn BLOCKED định mức xác nhận và tồn/chứng từ hợp lệ cho duyệt đủ/thiếu.
-Xem kết quả mới nhất: docs/M2_NGHIEM_THU.md.
-URL M2: http://localhost/AlphaOneWMS/index.php?page=duyet_ke_hoach
+Không sử dụng website/database DEMO, staging, RELEASE hoặc test cũ. Không tự tạo thêm website hay database để kiểm thử.
 
-PHP thuần MVC nhập môn + mysqli, không framework.
-Dự án: C:\xampp\htdocs\AlphaOneWMS
-Website: http://localhost/AlphaOneWMS/index.php?page=login
+2. CẤU TRÚC MÃ NGUỒN
 
-Đã tạo và đăng nhập/đăng xuất thật thành công 6 tài khoản:
-- admin: ADMIN, vào bao_cao_nxt, 22 UC.
-- giamdoc: GD, vào bao_cao_nxt, 6 UC.
-- dieuphoi: NVDPK, vào trang_chu, 8 UC.
-- quanlykho: NVQLK, vào trang_chu, 5 UC.
-- qc: QC, vào trang_chu, 3 UC.
-- quandoc: QUAN_DOC, vào trang_chu, 4 UC.
+- index.php: khởi tạo Session, kiểm tra đăng nhập/quyền, điều hướng page/action.
+- Controller/: nhận GET/POST, kiểm tra quyền và CSRF, gọi Model, chọn View/redirect.
+- Model/: truy vấn mysqli, kiểm tra nghiệp vụ, transaction và rollback.
+- View/: HTML/PHP hiển thị dữ liệu và biểu mẫu.
+- Model/mKetnoi.php: nơi duy nhất khai báo thông số kết nối MySQL localhost:3306, database alphaone.
+- config.php: chỉ chứa cấu hình vận hành và giao diện.
+- config/: RBAC, tiêu chí QC và cấu hình tên hiển thị; Apache chặn truy cập trực tiếp.
+- style/, image/: giao diện và tài nguyên.
+- Schema SQL và các patch lịch sử đã được chuyển khỏi mã nguồn chạy và lưu tại
+  D:\AlphaOneWMS_Final_Archive_20261114\SQL_Archive_20261114.
 
-Mật khẩu băm bằng password_hash; login dùng password_verify.
-Mật khẩu tạm thời được xuất riêng ngoài htdocs/Git, không nằm trong source.
-Xem docs/M1_5_KICH_HOAT_TAI_KHOAN.md để biết vị trí file riêng và kết quả kiểm thử.
+Prompt, fixture, script kiểm thử và báo cáo phát triển trung gian đã được lưu ngoài XAMPP tại
+D:\AlphaOneWMS_Final_Archive_20261114\cleanup_do_an_20261114 rồi loại khỏi mã nguồn làm việc.
 
-DB alphaone giữ nguyên cấu trúc 41 bảng; đã backup trước seed.
-Seed lần hai thêm 0 dòng, giữ nguyên mật khẩu/hash/ngày tạo.
-M1.6 đã seed danh mục chính thức từ docs/reference/Kho - Xưởng.docx:
-- 11 kho: NL01–NL05, TP01–TP05, KXL01.
-- 5 xưởng: XG01–XG05.
-- quanlykho -> TP01; quandoc -> XG01; không gán kho cho dieuphoi.
-Seed chạy lần hai thêm 0 dòng. NVQLK/Quản đốc bị chặn khi sửa URL sang kho/xưởng ngoài phân công.
-Không tạo lô, tồn kho, đơn hàng, chứng từ hoặc KHSX.
+3. NGUYÊN TẮC PHÁT TRIỂN
 
-Code M1 hiện có:
-- Whitelist 22 UC và menu theo docs/NAVIGATION_RBAC.csv.
-- Server kiểm quyền, trạng thái tài khoản/vai trò và phân công kho/xưởng.
-- Session/CSRF, cookie HttpOnly/SameSite, prepared statements, escape HTML.
-- Layout navy/xanh/cam, logo/favicon/ảnh welcome có sẵn.
-- Khung báo cáo N-X-T chỉ GD/ADMIN, chưa tổng hợp số liệu.
-- Form Admin tạo/sửa/khóa/phân công vẫn chỉ kiểm tra, chưa lưu theo phạm vi M1 đã chốt.
-- Duyệt KHSX M2 đã có code riêng, còn BLOCKED nghiệm thu như ghi ở đầu file.
-- Các UC nghiệp vụ khác vẫn là trang nền; chưa triển khai M3–M7.
+Quy trình một mã nguồn:
 
-Cấu hình DB/ảnh: config.php, database alphaone.
-Host/user/port/password lấy từ ALPHAONE_DB_HOST, ALPHAONE_DB_USER,
-ALPHAONE_DB_PORT, ALPHAONE_DB_PASSWORD; mặc định XAMPP hiện tại là
-127.0.0.1:3306, root, mật khẩu DB rỗng.
-Không có public self-register hoặc mật khẩu tài khoản ứng dụng cứng trong source.
+Đọc UC -> xác định Controller/Model/View -> sửa trực tiếp file liên quan -> kiểm tra -> báo kết quả.
 
-Lệnh xem kế hoạch seed (chỉ đọc):
-C:\xampp\php\php.exe SQL/seeds/01_seed_dev.php --dry-run --accounts-only
+- Chỉ sửa mã nguồn tại C:\xampp\htdocs\AlphaOneWMS.
+- Giữ PHP thuần, mysqli và cách viết đơn giản theo PreviewMVC.
+- Controller gọi Model trực tiếp; Model xử lý SQL; View hiển thị HTML/PHP.
+- Không tạo Service, Repository, Router framework hoặc tầng trừu tượng không cần thiết.
+- Dữ liệu người dùng phải qua prepared statement; đầu ra phải escape bằng htmlspecialchars.
+- Giữ Session, CSRF, phân quyền; mọi thao tác ghi dùng POST và kiểm tra quyền tại server.
+- Ghi nhiều bảng phải dùng transaction/rollback; giữ kiểm tra tồn, trạng thái và chống xử lý trùng.
+- Ưu tiên Git để theo dõi thay đổi mã nguồn.
+- Không tự tạo website hoặc database thử nghiệm.
+- Không reset, seed, xóa chứng từ, migration hoặc khôi phục database nếu chưa được phê duyệt.
+- Không tự thay đổi dữ liệu hoặc schema alphaone khi chưa được phê duyệt.
 
-Không tự chạy migration trong SQL/patches.
-Chi tiết: docs/M1_KIEM_THU.md, docs/M1_5_DE_XUAT_VA_KIEM_THU.md,
-docs/M1_5_KICH_HOAT_TAI_KHOAN.md, docs/M1_6_KHO_XUONG_KIEM_THU.md,
-docs/M2_DANH_MUC_CHINH_THUC.md.
+4. CHÍNH SÁCH GHI VÀ KIỂM THỬ
+
+Model/mKetnoi.php kết nối tới alphaone. Model/mChinhSachGhiNghiepVu.php chỉ cho phép ghi khi cờ cho_phep_ghi_nghiep_vu trong config.php bật và tên database thực tế từ kết nối đúng alphaone.
+
+AlphaOneWMS chính không phải môi trường cho kiểm thử phá dữ liệu. Kiểm tra thông thường chỉ đọc. Nếu một bài thử cần database cách ly hoặc có thể làm hỏng dữ liệu thì phải báo BLOCKED; không tự tạo database mới.
+
+Trước thay đổi nghiệp vụ ghi hoặc thao tác có rủi ro:
+
+- xác định rõ bảng và dữ liệu bị tác động;
+- tạo backup phù hợp;
+- xác nhận phạm vi kiểm tra;
+- không chạy script lịch sử trỏ vào alphaone.
+
+5. KHỞI ĐỘNG VÀ KIỂM TRA CƠ BẢN
+
+1. Khởi động Apache và MySQL trong XAMPP.
+2. Mở http://localhost/AlphaOneWMS/index.php?page=login
+3. Kiểm tra kết nối thực tế là database alphaone, cổng 3306.
+4. Kiểm tra đăng nhập/đăng xuất, Session, CSRF và Navigation theo vai trò.
+5. Chạy kiểm tra cú pháp PHP cho file vừa sửa, ví dụ:
+   C:\xampp\php\php.exe -l duong_dan_file.php
+
+Không ghi tài khoản hoặc mật khẩu môi trường vào tài liệu này.
+
+6. TÀI LIỆU THAM KHẢO
+
+Use Case, thiết kế CSDL, PreviewMVC và các báo cáo đồ án đã được lưu nguyên vẹn tại:
+
+D:\AlphaOneWMS_Final_Archive_20261114\docs_20261114\docs
+
+AGENTS.md trước khi xóa cũng được lưu tại kho `docs_20261114`. Mã runtime không phụ thuộc kho tài liệu này.
+
+Không sửa logic nhập/xuất, QC, KHSX, điều phối, kiểm kê hoặc phân quyền nếu yêu cầu hiện tại không liên quan trực tiếp.

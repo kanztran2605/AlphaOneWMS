@@ -3,87 +3,224 @@ defined('ALPHAONE') || exit;
 include_once __DIR__ . '/../Model/mLoHang.php';
 class clsCLoHang
 {
-    // Controller nhận yêu cầu, kiểm tra biểu mẫu rồi gọi đúng Model của chức năng.
-
     public function xuLy($action, $taiKhoan)
     {
-        if (!in_array($taiKhoan['maVT'], ['NVDPK', 'ADMIN'], true)
-         || $taiKhoan['trangThai'] !== 'HOAT_DONG'
-         || $taiKhoan['trangThaiVT'] !== 'HOAT_DONG') {
+        $this->kiemTraYeuCau($action, $taiKhoan);
+        try {
+            switch ($action) {
+                case 'view':
+                    return $this->layDanhSach();
+                case 'add':
+                    return $this->hienFormThem();
+                case 'edit':
+                    return $this->hienFormSua();
+                case 'save':
+                    return $this->themLoHang($taiKhoan);
+                case 'save_raw':
+                    return $this->themLoNguyenLieu($taiKhoan);
+                case 'update':
+                    return $this->capNhatLoHang($taiKhoan);
+                case 'confirm_delete':
+                    $ketQua = $this->layDanhSach();
+                    $model = new clsMLoHang();
+                    $ketQua['data']['loXoa'] = $model->layLoChoXoa(docChuoi($_GET, 'id'));
+                    if ($ketQua['data']['loXoa']['lyDoChanXoa'] !== '') {
+                        http_response_code(409);
+                    }
+                    return $ketQua;
+                case 'delete':
+                    return $this->xoaLoHang($taiKhoan);
+            }
+        } catch (DomainException $loi) {
+            http_response_code(in_array($action, ['confirm_delete', 'delete'], true) ? 409 : 403);
+            return $this->hienThiLoi($action, $loi->getMessage());
+        } catch (InvalidArgumentException $loi) {
+            http_response_code(422);
+            return $this->hienThiLoi($action, $loi->getMessage());
+        } catch (Throwable $loi) {
+            http_response_code(503);
+            error_log('quan_ly_lo_hang/' . $action . ' ' . get_class($loi));
+            $thongBao = $action === 'delete' ? 'Không thể xóa lô hàng. Vui lòng thử lại.'
+                : (in_array($action, ['view', 'confirm_delete'], true) ? 'Không thể tải danh sách lô hàng. Vui lòng thử lại.'
+                : 'Không thể lưu dữ liệu. Giao dịch đã được hoàn tác; vui lòng thử lại.');
+            return $this->hienThiLoi($action, $thongBao);
+        }
+    }
+
+    private function kiemTraYeuCau($action, $taiKhoan)
+    {
+        if (!in_array($taiKhoan['maVT'], ['NVDPK', 'ADMIN'], true) || $taiKhoan['trangThai'] !== 'HOAT_DONG' || $taiKhoan['trangThaiVT'] !== 'HOAT_DONG') {
             throw new DomainException('Không có quyền chức năng này.');
         }
-        if (!in_array($action, ['view', 'save'], true)) {
+        if (!in_array($action, [
+            'view',
+            'add',
+            'edit',
+            'save',
+            'save_raw',
+            'update',
+            'confirm_delete',
+            'delete'
+        ], true)) {
             throw new InvalidArgumentException('Thao tác không hợp lệ.');
         }
-        $phuongThuc = $action === 'view' ? 'GET' : 'POST';
+        if (in_array($action, [
+            'save',
+            'save_raw',
+            'update',
+            'delete'
+        ], true)) {
+            $phuongThuc = 'POST';
+        } else {
+            $phuongThuc = 'GET';
+        }
         if ($_SERVER['REQUEST_METHOD'] !== $phuongThuc) {
             http_response_code(405);
             header('Allow: ' . $phuongThuc);
             throw new LogicException('Phương thức không hợp lệ.');
         }
-        if ($action !== 'view' && !csrfHopLe()) {
-            throw new DomainException('Phiên biểu mẫu không hợp lệ.');
+        if ($phuongThuc === 'POST') {
+            if (!csrfHopLe()) {
+                throw new DomainException('Phiên biểu mẫu không hợp lệ.');
+            }
+            $cauHinh = include __DIR__ . '/../config.php';
+            if (($cauHinh['cho_phep_ghi_nghiep_vu'] ?? false) !== true) {
+                throw new DomainException('Chức năng ghi nghiệp vụ đang tạm khóa.');
+            }
         }
+    }
+
+    public function layDanhSach()
+    {
         $model = new clsMLoHang();
+        $boLoc = [
+            'tuKhoa' => docChuoi($_GET, 'tu_khoa'),
+            'trangThai' => docChuoi($_GET, 'trang_thai'),
+            'maLo' => docChuoi($_GET, 'ma_lo'),
+            'maMH' => docChuoi($_GET, 'ma_hang'),
+            'maKho' => docChuoi($_GET, 'ma_kho'),
+            'tuNgay' => docChuoi($_GET, 'tu_ngay'),
+            'denNgay' => docChuoi($_GET, 'den_ngay')
+        ];
         $duLieu = [
-        'loi' => [], 'post' => $_POST, 'preview' => null, 'previewNhap' => null,
-        'message' => $_SESSION['tp_flash'] ?? ''
+            'dsLo' => $model->layDanhSach($boLoc),
+            'boLoc' => $boLoc,
+            'loi' => [],
+            'message' => $_SESSION['tp_flash'] ?? ''
         ];
         unset($_SESSION['tp_flash']);
-        $ma = docChuoi($_GET, 'id', docChuoi($_POST, 'id'));
+        return [
+            'view' => 'View/loHang/quanLyLoHang.php',
+            'data' => $duLieu
+        ];
+    }
+
+    public function hienFormThem()
+    {
+        $model = new clsMLoHang();
+        $duLieu = $model->layDuLieuForm();
+        $duLieu += [
+            'cheDo' => 'add',
+            'post' => $_POST,
+            'loi' => []
+        ];
+        return [
+            'view' => 'View/loHang/frmThemLoHang.php',
+            'data' => $duLieu
+        ];
+    }
+
+    public function hienFormSua()
+    {
+        $maLo = kiemTraMaChungTu(docChuoi($_GET, 'id', docChuoi($_POST, 'maLo')));
+        $model = new clsMLoHang();
+        $duLieu = [
+            'chiTietLo' => $model->layChiTiet($maLo),
+            'cheDo' => 'edit',
+            'post' => $_POST,
+            'loi' => []
+        ];
+        return [
+            'view' => 'View/loHang/frmSuaLoHang.php',
+            'data' => $duLieu
+        ];
+    }
+
+    public function themLoHang($taiKhoan)
+    {
+        $model = new clsMLoHang();
+        $model->themLoHang($taiKhoan, $_POST);
+        $this->veDanhSach('Đã tạo lô thành phẩm ở trạng thái Đang lưu kho; tồn kho chưa thay đổi.');
+    }
+
+    public function themLoNguyenLieu($taiKhoan)
+    {
+        $model = new clsMLoHang();
+        $model->themLoNguyenLieu($taiKhoan, $_POST);
+        $this->veDanhSach('Đã khai báo lô nguyên liệu; tồn kho chưa thay đổi.');
+    }
+
+    public function capNhatLoHang($taiKhoan)
+    {
+        $model = new clsMLoHang();
+        $model->capNhatLoHang($taiKhoan, $_POST);
+        $this->veDanhSach('Đã cập nhật thông tin lô hàng.');
+    }
+
+    public function xoaLoHang($taiKhoan)
+    {
+        $this->kiemTraYeuCau('delete', $taiKhoan);
+        $model = new clsMLoHang();
+        $model->xoaLoHang($taiKhoan, docChuoi($_POST, 'maLo'));
+        $this->veDanhSach('Đã xóa lô hàng thành công.', true);
+    }
+
+    private function veDanhSach($thongBao, $giuBoLoc = false)
+    {
+        $_SESSION['tp_flash'] = $thongBao;
+        $thamSo = ['page' => 'quan_ly_lo_hang'];
+        if ($giuBoLoc) {
+            // Chỉ mang ngữ cảnh tìm kiếm về danh sách; không dùng cho quyền/DELETE.
+            foreach (['tu_khoa', 'trang_thai', 'ma_lo', 'ma_hang', 'ma_kho', 'tu_ngay', 'den_ngay'] as $ten) {
+                if (isset($_GET[$ten]) && is_string($_GET[$ten])) {
+                    $thamSo[$ten] = trim($_GET[$ten]);
+                }
+            }
+        }
+        header('Location: index.php?' . http_build_query($thamSo), true, 303);
+        exit;
+    }
+
+    private function hienThiLoi($action, $thongBao)
+    {
         try {
-            if ($action !== 'view') {
-                $cauHinh = include __DIR__ . '/../config.php';
-                if ($cauHinh['db_name'] === 'alphaone'
-                    || ($cauHinh['cho_phep_ghi_nghiep_vu'] ?? false) !== true) {
-                    throw new DomainException('Chức năng ghi nghiệp vụ chưa được mở trên hệ thống chính. Chỉ được xem dữ liệu.');
+            if (in_array($action, ['edit', 'update'], true)) {
+                $ketQua = $this->hienFormSua();
+            } else {
+                if (in_array($action, ['view', 'confirm_delete', 'delete'], true)) {
+                    $ketQua = $this->layDanhSach();
+                } else {
+                    $ketQua = $this->hienFormThem();
                 }
             }
-            if ($ma !== '') {
-                $ma = kiemTraMaChungTu($ma);
-            }
-            if ($action === 'save') {
-                $ketQua = $model->themLoHang($taiKhoan, $_POST);
-            }
-            if ($action !== 'view') {
-                if (is_array($ketQua)) {
-                    // Xem trước chỉ trả dữ liệu để View hiển thị, chưa tạo chứng từ.
-                    $duLieu = array_merge($duLieu, $ketQua);
-                }
-                else {
-                    $thongBao = 'Đã lưu khai báo lô; chưa phát sinh nhập kho.';
-                    $_SESSION['tp_flash'] = $thongBao;
-                    header('Location: index.php?page=quan_ly_lo_hang&id=' . rawurlencode($ketQua), true, 303);
-                    exit;
-                }
-            }
-        }
-        catch (DomainException $loi) {
-            http_response_code(403);
-            $duLieu['loi'][] = $loi->getMessage();
-        }
-        catch (InvalidArgumentException $loi) {
-            http_response_code(422);
-            $duLieu['loi'][] = $loi->getMessage();
-        }
-        catch (Throwable $loi) {
-            http_response_code(503);
-            error_log('quan_ly_lo_hang/' . $action . ' ' . get_class($loi) . ' code=' . $loi->getCode());
-            $duLieu['loi'][] = 'Không thể lưu dữ liệu. Giao dịch đã được hoàn tác; vui lòng thử lại.';
-        }
-        try {
-            $duLieu = array_merge($duLieu, $model->layDuLieu($taiKhoan, $ma));
-        }
-        catch (DomainException $loi) {
+        } catch (DomainException $loi) {
             throw $loi;
-        }
-        catch (Throwable $loi) {
-            if (http_response_code() < 400) {
-                http_response_code($loi instanceof InvalidArgumentException ? 422 : 503);
+        } catch (Throwable $loi) {
+            $boLoc = [];
+            foreach (['tuKhoa' => 'tu_khoa', 'trangThai' => 'trang_thai', 'maLo' => 'ma_lo', 'maMH' => 'ma_hang',
+                'maKho' => 'ma_kho', 'tuNgay' => 'tu_ngay', 'denNgay' => 'den_ngay'] as $cot => $thamSo) {
+                $boLoc[$cot] = is_string($_GET[$thamSo] ?? null) ? trim($_GET[$thamSo]) : '';
             }
-            $duLieu['loi'][] = $loi instanceof InvalidArgumentException
-            ? $loi->getMessage() : 'Chưa tải được dữ liệu. Vui lòng thử lại sau.';
+            $ketQua = [
+                'view' => 'View/loHang/quanLyLoHang.php',
+                'data' => [
+                    'dsLo' => [],
+                    'loi' => [],
+                    'boLoc' => $boLoc
+                ]
+            ];
         }
-        return ['view' => 'View/loHang/quanLyLoHang.php', 'data' => $duLieu];
+        $ketQua['data']['loi'][] = $thongBao;
+        return $ketQua;
     }
 }

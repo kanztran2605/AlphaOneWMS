@@ -1,14 +1,19 @@
 <?php
 defined('ALPHAONE') || exit;
 ?>
+
 <section class="login-panel panel">
     <span class="eyebrow">ALPHA ONE</span>
     <h1>Đăng nhập</h1>
     <p class="muted">Sử dụng tài khoản được quản trị viên cấp.</p>
+
     <?php
-if ($loi !== ''): ?><p class="notice error" role="alert"><?= e($loi) ?></p><?php
+if ($loi !== ''): ?>
+    <p class="notice error" role="alert"><?= e($loi) ?></p>
+    <?php
 endif;
 ?>
+
     <form action="index.php?page=login" method="post">
         <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
         <label for="tenDN">Tên đăng nhập</label>

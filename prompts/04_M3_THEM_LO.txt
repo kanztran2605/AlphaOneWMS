@@ -1,4 +1,0 @@
-NHIỆM VỤ: M3 — Thêm lô hàng của NVĐPK (Admin được quyền).
-Đọc UC THÊM LÔ HÀNG trang 99–101, đối chiếu bảng LoHang/MatHang/SanPham/KeHoachSX, đặc biệt schema không lưu ngayNhap, soLuong và maKho trực tiếp trong LoHang.
-Code View/loHang/frmThemLoHang.php, Controller/cLoHang.php, Model/mLoHang.php: chọn mặt hàng, thông tin lô, kiểm mã trùng, ngày hợp lệ, KHSX nguồn đối với lô thành phẩm; lưu LoHang với trạng thái đúng và hiển thị chi tiết.
-TUYỆT ĐỐI không tăng TonKho hay tạo phiếu nhập kho khi thêm lô. Trước khi hiện trường số lượng/ngày nhập/kho như UC, báo điểm lệch schema và cách trình bày không làm sai nghiệp vụ; không tự ALTER. Dừng tại M3.

@@ -1,5 +1,0 @@
-NHIỆM VỤ: M7 — NVQLK lập và xác nhận phiếu nhập kho THÀNH PHẨM.
-Đọc toàn bộ UC trang 72–75, đối chiếu PhanBoNhapKho, PhieuNhapKho, ChiTietPhieuNhap, TonKho, ViTriKho, LoHang, PhanCongKho.
-Code Controller/cPhieuKho.php, Model/mPhieuKho.php, View/kho/lapPhieuNhapKho.php; giao diện nhánh thành phẩm, chỉ hiển thị phần điều phối thuộc kho được phân công. Cho nhập 1 phần, tách theo lô/vị trí, số >0 và <= còn chờ của maPBN, vị trí hoạt động đủ sức chứa, QC nguồn đạt.
-Khi xác nhận phải sử dụng transaction + khóa hàng tồn/điều phối để cập nhật đồng thời PhieuNhapKho, ChiTietPhieuNhap, TonKho theo maLo+maVTK, PhanBoNhapKho.slDaNhap, trạng thái phần và phiếu gốc; chống double-submit; thất bại rollback toàn bộ. Phiếu gốc DA_NHAP_KHO chỉ khi tất cả phần đủ.
-Nếu 6 stored procedures của SQL gốc chưa có, đề xuất triển khai transaction an toàn trong Model mysqli hoặc stored procedure đã được người dùng duyệt; không tạo procedure giả. Test partial/full/khác kho/sức chứa/đồng thời/rollback; dừng tại M7.

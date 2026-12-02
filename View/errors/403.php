@@ -1,6 +1,7 @@
 <?php
 defined('ALPHAONE') || exit;
 ?>
+
 <section class="panel">
     <span class="eyebrow">ALPHA ONE</span>
     <h1>Không thể thực hiện yêu cầu</h1>
